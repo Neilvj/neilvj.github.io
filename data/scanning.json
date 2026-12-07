@@ -26,5 +26,23 @@
     "model": "Statue_large.glb",
     "video": "",
     "camera": "Nikon D7200 + Nikkor 17-55mm DX"
+  },
+  {
+    "title": "THE lady",
+    "text": "A 30 cm statue captured in 3D with a Raptor Pro scanner, scaled down to a 3 cm miniature, sliced in OrcaSlicer, and 3D printed on a K2—showing how fine details hold up at 10% scale.",
+    "tags": [
+      "OrcaSlicer",
+      "Fusion",
+      "Scan",
+      "RealityScan",
+      "FDM"
+    ],
+    "image": "the-lady.jpg",
+    "gallery": [
+      "the-lady-2.jpg"
+    ],
+    "model": "",
+    "video": "",
+    "camera": ""
   }
 ]
