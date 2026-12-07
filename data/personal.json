@@ -49,5 +49,21 @@
     "model": "",
     "video": "",
     "camera": ""
+  },
+  {
+    "title": "Sd Case",
+    "text": "Ett praktiskt, 3D-printat förvaringsfodral designat för att hålla minneskort och läsare samlade på ett ställe. Fodralet har 4 dedikerade fack för microSD-kort samt ett anpassat utrymme för en Nedis USB-kortläsare.",
+    "tags": [
+      "OrcaSlicer",
+      "Fusion",
+      "FDM"
+    ],
+    "image": "sd-case.jpg",
+    "gallery": [
+      "sd-case-2.jpg"
+    ],
+    "model": "",
+    "video": "",
+    "camera": ""
   }
 ]
