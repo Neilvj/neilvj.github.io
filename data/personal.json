@@ -81,5 +81,20 @@
     "model": "",
     "video": "",
     "camera": ""
+  },
+  {
+    "title": "Helmet hook",
+    "text": "Wall hook for a bike helmet and backpack, designed for about 9 kg. The dovetail design ensures the wall screws remain hidden. Printed in PLA with 3–4 walls.",
+    "tags": [
+      "OrcaSlicer",
+      "Fusion",
+      "Animation",
+      "FDM"
+    ],
+    "image": "helmet-hook.jpg",
+    "gallery": [],
+    "model": "",
+    "video": "helmet-hook-v2.mp4",
+    "camera": ""
   }
 ]
