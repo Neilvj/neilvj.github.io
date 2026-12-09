@@ -113,3 +113,7 @@ summary { cursor: pointer; font-weight: 500; padding: .4rem 0; }
 .icon.sm { width: 34px; height: 34px; font-size: .85rem; }
 .icon.star { background: var(--accent); border-color: var(--accent); }
 .taglabel { margin: .7rem 0 .1rem; }
+
+/* Share on LinkedIn */
+.sharetext { min-height: 220px; margin-top: .2rem; }
+.sharelang { margin: .8rem 0 .5rem; }

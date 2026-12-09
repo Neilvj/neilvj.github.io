@@ -17,7 +17,7 @@
   /* S.data = { school: [list, ...], personal: [list] }, each list = { group, file, sha, loaded, projects, isNew, ymlDirty }
      S.site = the Site tab's fields (see SITE_FIELDS in projects-io.js); S.siteDefaults = the same fields as js/config.js has them */
   const S = { gh: null, data: null, files: new Set(), pending: new Map(), changes: [], tab: "school", group: 0,
-    sectionsSha: "", sectionsHeader: "", sectionsLoaded: "", deleted: [],
+    sectionsSha: "", sectionsHeader: "", sectionsLoaded: "", deleted: [], share: [],
     site: null, siteDefaults: null, siteLoaded: "", siteEdits: {}, siteSha: null, siteError: "", siteOpen: new Set(["hero"]) };
 
   /* ---------- tiny helpers ---------- */
@@ -209,7 +209,7 @@
         l.sha = t.sha; l.loaded = JSON.stringify(l.projects);
       }));
       S.data = data; S.sectionsSha = f.sha; S.sectionsHeader = IO.sectionsHeader(f.text); S.sectionsLoaded = shape(); S.deleted = [];
-      S.files = new Set(files); S.pending = new Map(); S.changes = [];
+      S.files = new Set(files); S.pending = new Map(); S.changes = []; S.share = [];
       /* Site text. If it cannot be read, the project tabs still work and the Site tab says why. */
       S.site = null; S.siteError = ""; S.siteEdits = {}; S.siteSha = null;
       try {
@@ -321,6 +321,54 @@
     if (!g.isNew) S.deleted.push(g.file);
     if (sec.length === 1) { sec[0].group = ""; sec[0].ymlDirty = true; }
     S.group = 0; log("Deleted page: " + g.group); render();
+  }
+
+  /* ---------- share on LinkedIn ---------- */
+  /* LinkedIn's share link only takes the web address (it builds the preview card from the page itself),
+     so the post text is copied to the clipboard to paste into the post box. */
+  function draftPost(p, kind, lang) {
+    const sv = lang === "sv";
+    const desc = String(p.text || "").replace(/\s*Click[^.]*\./gi, "").trim();
+    const tags = p.tags || [];
+    const hash = ["#3DPrinting", "#AdditiveManufacturing"];
+    if (tags.some((t) => /fusion/i.test(t))) hash.push("#Fusion360");
+    if (tags.some((t) => /scan/i.test(t))) hash.push("#3DScanning");
+    return [
+      (kind === "updated" ? (sv ? "Uppdaterat i min portfolio: " : "Updated on my portfolio: ") : (sv ? "Nytt i min portfolio: " : "New on my portfolio: ")) + p.title,
+      desc,
+      tags.length ? (sv ? "Gjort med: " : "Made with: ") + tags.join(" · ") : "",
+      hash.join(" ")
+    ].filter(Boolean).join("\n\n");
+  }
+  function shareDialog(items) {
+    let cur = items[0], lang = "en";
+    const ta = h("textarea", { class: "sharetext", "aria-label": "Post text" });
+    const fill = () => { ta.value = draftPost(cur.p, cur.kind, lang); };
+    const langBtns = [["en", "English"], ["sv", "Svenska"]].map(([k, label]) =>
+      h("button", { type: "button", class: "chip", "aria-selected": String(k === lang), text: label, onclick: () => { lang = k; langBtns.forEach((b, i) => b.setAttribute("aria-selected", String(["en", "sv"][i] === lang))); fill(); } }));
+    const sel = items.length > 1 ? h("select", { "aria-label": "Project", onchange: () => { cur = items[Number(sel.value)]; fill(); } },
+      items.map((it, i) => h("option", { value: String(i), text: it.title }))) : null;
+    const copy = () => {
+      const text = ta.value;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast("Text copied"), () => toast("Could not copy. Select the text and copy it by hand."));
+      else { ta.select(); toast(document.execCommand && document.execCommand("copy") ? "Text copied" : "Could not copy. Select the text and copy it by hand."); }
+    };
+    const openLinkedIn = () => {
+      copy();   // started first, inside the tap, so the phone allows it
+      const a = h("a", { href: "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(CFG.SITE), target: "_blank", rel: "noopener" });
+      document.body.append(a); a.click(); a.remove();
+    };
+    const ov = overlay(h("div", { class: "sheet dialog" },
+      h("h2", { text: "Share on LinkedIn" }),
+      h("p", { class: "note", text: "Edit the text if you like. The button copies it and opens LinkedIn with a link to your site. Paste the text into the post box and press Post." }),
+      sel ? [h("label", { text: "Project" }), sel] : null,
+      h("div", { class: "chips sharelang" }, langBtns),
+      ta,
+      h("div", { class: "actions" },
+        h("button", { class: "btn ghost", text: "Close", onclick: () => ov.remove() }),
+        h("button", { class: "btn ghost", text: "Copy text", onclick: copy }),
+        h("button", { class: "btn grow", text: "Copy and open LinkedIn", onclick: openLinkedIn }))), true);
+    fill();
   }
 
   /* ---------- project editor ---------- */
@@ -444,6 +492,7 @@
       h("div", { class: "actions" },
         h("button", { class: "btn ghost", text: "Cancel", onclick: () => close(false) }),
         existing ? h("button", { class: "btn danger", text: "Delete", onclick: del }) : null,
+        existing ? h("button", { class: "btn ghost", text: "Share on LinkedIn", onclick: () => shareDialog([{ title: existing.title, p: existing, kind: "new" }]) }) : null,
         h("button", { class: "btn grow", text: "Save", onclick: save })));
 
     function close(keep) {
@@ -452,7 +501,7 @@
     }
     async function del() {
       if (!(await confirmBox("Delete project?", "“" + existing.title + "” is removed from the site when you publish. Its picture files stay in the repo.", "Delete", true))) return;
-      list.splice(idx, 1); log("Deleted: " + existing.title); close(false); render();
+      list.splice(idx, 1); S.share = S.share.filter((x) => x.title !== existing.title); log("Deleted: " + existing.title); close(false); render();
     }
     function save() {
       if (!d.title.trim()) { showErr("Give the project a title."); title.focus(); return; }
@@ -460,13 +509,14 @@
       d.image = photos[0] || ""; d.gallery = photos.slice(1);
       const clean = IO.cleanProject(d);
       const target = sec[isGrouped ? groupIdx : 0].projects;
-      if (!existing) { target.push(clean); log("Added: " + clean.title); }
+      const remember = (kind) => { S.share = S.share.filter((x) => x.title !== (existing ? existing.title : clean.title) && x.title !== clean.title); S.share.push({ title: clean.title, p: clean, kind: kind }); };
+      if (!existing) { target.push(clean); log("Added: " + clean.title); remember("new"); }
       else {
         const same = JSON.stringify(clean) === JSON.stringify(IO.cleanProject(existing));
         const moved = isGrouped && groupIdx !== S.group;
         if (moved) { list.splice(idx, 1); target.push(clean); }
         else list[idx] = clean;
-        if (moved) log("Moved: " + clean.title); else if (!same) log("Edited: " + clean.title);
+        if (moved) log("Moved: " + clean.title); else if (!same) { log("Edited: " + clean.title); remember("updated"); }
       }
       if (isGrouped) S.group = groupIdx;
       close(true); render();
@@ -655,6 +705,7 @@
           if (siteChanged) { S.siteSha = await S.gh.fileSha(SITE_PATH); S.siteEdits = newEdits; S.siteLoaded = JSON.stringify(S.site); S.files.add(SITE_PATH); }
           upload.forEach(([p, v]) => { S.files.add(p); v.overwrite = false; });
         } else if (S.site) S.siteLoaded = JSON.stringify(S.site);
+        const shareItems = S.share.slice(); S.share = [];
         S.deleted = []; S.changes = [];
         body.replaceChildren(
           h("h2", { class: "ok", text: "Published" }),
@@ -662,6 +713,7 @@
           ymlNote ? h("p", { class: "note warn", text: ymlNote }) : null,
           h("div", { class: "actions" },
             h("a", { class: "btn ghost", href: CFG.SITE, target: "_blank", rel: "noopener", text: "Open the site" }),
+            shareItems.length ? h("button", { class: "btn ghost", text: "Share on LinkedIn", onclick: () => shareDialog(shareItems) }) : null,
             h("button", { class: "btn grow", text: "Done", onclick: done })));
       } catch (e) {
         body.replaceChildren(
