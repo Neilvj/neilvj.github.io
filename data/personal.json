@@ -65,5 +65,21 @@
     "model": "",
     "video": "",
     "camera": ""
+  },
+  {
+    "title": "Lightweight bottle cage",
+    "text": "Side-loading bottle cage for cyclists who want to save every gram. Designed for PA12-CF and test printed in PLA (4 walls, 15% infill), where it weighs 43.23 g. ",
+    "tags": [
+      "Fusion",
+      "FDM",
+      "OrcaSlicer"
+    ],
+    "image": "project-2.jpg",
+    "gallery": [
+      "project.jpg"
+    ],
+    "model": "",
+    "video": "",
+    "camera": ""
   }
 ]
