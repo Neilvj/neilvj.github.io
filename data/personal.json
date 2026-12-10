@@ -1,5 +1,38 @@
 [
   {
+    "title": "Helmet hook",
+    "text": "Wall hook for a bike helmet and backpack, designed for about 9 kg. The dovetail design ensures the wall screws remain hidden. Printed in PLA with 3–4 walls.",
+    "tags": [
+      "OrcaSlicer",
+      "Fusion",
+      "Animation",
+      "FDM"
+    ],
+    "image": "helmet-hook.jpg",
+    "gallery": [
+      "helmet-hook-2.jpg"
+    ],
+    "model": "",
+    "video": "helmet-hook-v2.mp4",
+    "camera": ""
+  },
+  {
+    "title": "Lightweight bottle cage",
+    "text": "Side-loading bottle cage for cyclists who want to save every gram. Designed for PA12-CF and test printed in PLA (4 walls, 15% infill), where it weighs 43.23 g. ",
+    "tags": [
+      "Fusion",
+      "FDM",
+      "OrcaSlicer"
+    ],
+    "image": "project-2.jpg",
+    "gallery": [
+      "project.jpg"
+    ],
+    "model": "",
+    "video": "",
+    "camera": ""
+  },
+  {
     "title": "Phone and tablet stand",
     "text": "Desk stand for a phone or tablet with a groove that holds the S Pen. Click to see the print.",
     "tags": [
@@ -11,6 +44,22 @@
     "gallery": [
       "tablet-stand-print.jpg",
       "tablet-stand-in-use.jpg"
+    ],
+    "model": "",
+    "video": "",
+    "camera": ""
+  },
+  {
+    "title": "Sd Case",
+    "text": "Ett praktiskt, 3D-printat förvaringsfodral designat för att hålla minneskort och läsare samlade på ett ställe. Fodralet har 4 dedikerade fack för microSD-kort samt ett anpassat utrymme för en Nedis USB-kortläsare.",
+    "tags": [
+      "OrcaSlicer",
+      "Fusion",
+      "FDM"
+    ],
+    "image": "sd-case.jpg",
+    "gallery": [
+      "sd-case-2.jpg"
     ],
     "model": "",
     "video": "",
@@ -48,55 +97,6 @@
     ],
     "model": "",
     "video": "",
-    "camera": ""
-  },
-  {
-    "title": "Sd Case",
-    "text": "Ett praktiskt, 3D-printat förvaringsfodral designat för att hålla minneskort och läsare samlade på ett ställe. Fodralet har 4 dedikerade fack för microSD-kort samt ett anpassat utrymme för en Nedis USB-kortläsare.",
-    "tags": [
-      "OrcaSlicer",
-      "Fusion",
-      "FDM"
-    ],
-    "image": "sd-case.jpg",
-    "gallery": [
-      "sd-case-2.jpg"
-    ],
-    "model": "",
-    "video": "",
-    "camera": ""
-  },
-  {
-    "title": "Lightweight bottle cage",
-    "text": "Side-loading bottle cage for cyclists who want to save every gram. Designed for PA12-CF and test printed in PLA (4 walls, 15% infill), where it weighs 43.23 g. ",
-    "tags": [
-      "Fusion",
-      "FDM",
-      "OrcaSlicer"
-    ],
-    "image": "project-2.jpg",
-    "gallery": [
-      "project.jpg"
-    ],
-    "model": "",
-    "video": "",
-    "camera": ""
-  },
-  {
-    "title": "Helmet hook",
-    "text": "Wall hook for a bike helmet and backpack, designed for about 9 kg. The dovetail design ensures the wall screws remain hidden. Printed in PLA with 3–4 walls.",
-    "tags": [
-      "OrcaSlicer",
-      "Fusion",
-      "Animation",
-      "FDM"
-    ],
-    "image": "helmet-hook.jpg",
-    "gallery": [
-      "helmet-hook-2.jpg"
-    ],
-    "model": "",
-    "video": "helmet-hook-v2.mp4",
     "camera": ""
   }
 ]
