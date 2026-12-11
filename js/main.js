@@ -11,6 +11,11 @@
 })(SITE, typeof SITE_EDITS === "object" && SITE_EDITS ? SITE_EDITS : {});
 
 const $ = (sel) => document.querySelector(sel);
+const T = (key, vars) => I18N.t(key, vars);
+/* A setting in the current language (Swedish texts are in SITE.sv); falls back to the English one */
+const S = (key) => { const l = I18N.lang; return (l !== "en" && SITE[l] && SITE[l][key] != null && SITE[l][key] !== "") ? SITE[l][key] : SITE[key]; };
+/* A project in the current language: p.sv / p.en can override title and text */
+const loc = (p) => { const o = p[I18N.lang]; return o && typeof o === "object" ? Object.assign({}, p, o) : p; };
 
 /* Visitor statistics: counts a click as an "event" in GoatCounter (the script is loaded at the bottom of index.html).
    Does nothing if the statistics script is blocked or has not loaded. */
@@ -29,12 +34,13 @@ const logoEl = $("#brand-logo");
 logoEl.alt = SITE.name + " – back to top";   /* name is not shown next to the logo, but screen readers still get it */
 if (SITE.logo) logoEl.src = "images/" + SITE.logo;
 else logoEl.remove();
-$("#hello").setAttribute("aria-label", SITE.hello);
-$("#hello").innerHTML = [...SITE.hello].map((c, i) => `<span class="hl" aria-hidden="true" style="--i:${i}">${esc(c)}</span>`).join("");
-$("#role").textContent = SITE.role + " – " + SITE.tagline;
-$("#subtitle").textContent = SITE.subtitle;
+$("#hello").setAttribute("aria-label", S("hello"));
+$("#hello").innerHTML = [...S("hello")].map((c, i) => `<span class="hl" aria-hidden="true" style="--i:${i}">${esc(c)}</span>`).join("");
+$("#role").textContent = S("role") + " – " + S("tagline");
+$("#subtitle").textContent = S("subtitle");
+const statLabel = (s, i) => (I18N.lang !== "en" && SITE[I18N.lang] && SITE[I18N.lang].stats && SITE[I18N.lang].stats[i]) || s.label;
 $("#stats").innerHTML = SITE.stats
-  .map((s) => `<div class="stat"><strong>${esc(s.number)}</strong><span>${esc(s.label)}</span></div>`)
+  .map((s, i) => `<div class="stat"><strong>${esc(s.number)}</strong><span>${esc(statLabel(s, i))}</span></div>`)
   .join("");
 
 /* Count-up: numbers in the hero count up once when they scroll into view (skipped for reduced motion) */
@@ -204,7 +210,7 @@ let bgWordTimer;
 window.addEventListener("resize", () => { clearTimeout(bgWordTimer); bgWordTimer = setTimeout(drawBgWord, 100); });
 
 /* ---------- About (English / Swedish) ---------- */
-let aboutLang = "en";
+let aboutLang = I18N.lang;
 function timeline(title, items, lang) {
   return `<div class="timeline"><h3>${esc(title)}</h3>${items
     .map((i, n) => {
@@ -233,13 +239,8 @@ function renderBand(lang) {
   ["#band-title", "#band-lead", "#band-points", "#band-closing"].forEach((s) => $(s).setAttribute("lang", lang));
 }
 
-/* One language for About and the intern band; both SV / EN switches stay in step */
-function setLanguage(lang) {
-  renderAbout(lang);
-  renderBand(lang);
-}
-document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => setLanguage(b.dataset.lang)));
-setLanguage("en");
+/* The SV / EN switch in the top menu changes the whole site (see applyLang at the end of this file) */
+document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => I18N.set(b.dataset.lang)));
 
 const photo = $("#about-photo");
 if (SITE.aboutPhoto) {
@@ -258,7 +259,9 @@ if (SITE.aboutBanner) {
 /* ---------- Projects (pages of cards with arrows) ---------- */
 /* 3D models (.glb in models/) are shown with Google's <model-viewer>. It is only loaded when a project uses one. */
 const allProjects = (list) => list.flatMap((x) => (x && x.projects ? x.projects : [x]));
+const tagTip = (t) => { const l = I18N.lang; return (l !== "en" && SITE[l] && SITE[l].tagInfo && SITE[l].tagInfo[t]) || (SITE.tagInfo || {})[t]; };
 function loadModelViewer() {
+  if (!(window.CONSENT && CONSENT.has("google"))) return;   // only after the visitor allows Google services
   if (document.querySelector("script[data-mv]")) return;
   const mv = document.createElement("script");
   mv.type = "module";
@@ -275,23 +278,28 @@ function filePath(folder, v) {
 }
 const asList = (v) => (Array.isArray(v) ? v : v ? [v] : []).map((x) => (x && typeof x === "object" ? x.image || x.src || "" : x)).filter(Boolean);
 
-function cardHtml(p) {
+const ALLP = [];   /* every project, so the cards can change language without being rebuilt */
+function cardHtml(src) {
+  const pid = ALLP.push(src) - 1;
+  const p = loc(src);
   const img = p.image ? `<img src="${esc(filePath("images", p.image))}" alt="${esc(p.title)}" loading="lazy">`
     : p.model ? `<model-viewer class="card-model" src="${esc(filePath("models", p.model))}" alt="${esc(p.title)}" loading="lazy" interaction-prompt="none" tabindex="-1" aria-hidden="true"></model-viewer>`
     : `<div class="ph"></div>`;
   const icon = p.link ? "↗" : p.video ? "▶" : p.model ? "3D" : p.image ? "+" : "";
   const arrow = icon ? `<span class="card-arrow">${icon}</span>` : "";
   const tags = (p.tags || []).map((t) => {
-    const tip = (SITE.tagInfo || {})[t];
-    return `<span class="tag"${tip ? ` data-tip="${esc(tip)}"` : ""}>${esc(t)}</span>`;
+    const tip = tagTip(t);
+    return `<span class="tag" data-tag="${esc(t)}"${tip ? ` data-tip="${esc(tip)}"` : ""}>${esc(t)}</span>`;
   }).join("");
-  const camera = p.camera ? `<span class="tag" data-tip="The camera used for this scan.">${esc(p.camera)}</span>` : "";
-  const inner = `<div class="card-img">${img}${arrow}</div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="tags">${tags}${camera}</div>`;
-  if (p.link) return `<a class="card reveal" href="${esc(p.link)}" target="_blank" rel="noopener">${inner}</a>`;
+  const camera = p.camera ? `<span class="tag" data-camera data-tip="${esc(T("cam_tip"))}">${esc(p.camera)}</span>` : "";
+  const year = p.license ? String(p.licenseYear || new Date().getFullYear()) : "";
+  const lic = year ? `<p class="card-license">${esc(T("lic_card", { y: year }))}</p>` : "";
+  const inner = `<div class="card-img">${img}${arrow}</div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${lic}<div class="tags">${tags}${camera}</div>`;
+  if (p.link) return `<a class="card reveal" data-pid="${pid}" href="${esc(p.link)}" target="_blank" rel="noopener">${inner}</a>`;
   if (p.image || p.video || p.model) {
-    return `<button type="button" class="card card--open reveal" data-title="${esc(p.title)}" data-image="${esc(filePath("images", p.image))}" data-video="${esc(filePath("animation", p.video))}" data-model="${esc(filePath("models", p.model))}" data-gallery="${esc(asList(p.gallery).map((g) => filePath("images", g)).join("|"))}">${inner}</button>`;
+    return `<button type="button" class="card card--open reveal" data-pid="${pid}" data-title="${esc(p.title)}" data-license="${esc(year)}" data-image="${esc(filePath("images", p.image))}" data-video="${esc(filePath("animation", p.video))}" data-model="${esc(filePath("models", p.model))}" data-gallery="${esc(asList(p.gallery).map((g) => filePath("images", g)).join("|"))}">${inner}</button>`;
   }
-  return `<div class="card reveal">${inner}</div>`;
+  return `<div class="card reveal" data-pid="${pid}">${inner}</div>`;
 }
 
 const CHEVRON_L = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -301,6 +309,7 @@ const CHEVRON_R = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="
    side arrows + dots, swipe/scroll sideways. Rebuilds itself when N changes (e.g. phone). */
 function buildPager(el, list, label) {
   el.classList.add("pager");
+  if (el._onResize) window.removeEventListener("resize", el._onResize);
   let size = 0;
   let current = 0;
 
@@ -311,7 +320,7 @@ function buildPager(el, list, label) {
   function render(keepFirstItem) {
     size = pageSize();
     if (!list.length) {
-      el.innerHTML = `<div class="grid"><div class="coming-soon reveal visible"><h3>${esc(SITE.comingSoon)}</h3>${SITE.comingSoonText ? `<p>${esc(SITE.comingSoonText)}</p>` : ""}</div></div>`;
+      el.innerHTML = `<div class="grid"><div class="coming-soon reveal visible"><h3>${esc(S("comingSoon"))}</h3>${S("comingSoonText") ? `<p>${esc(S("comingSoonText"))}</p>` : ""}</div></div>`;
       return;
     }
     const pages = [];
@@ -323,9 +332,9 @@ function buildPager(el, list, label) {
       `</div>` +
       (multi
         ? `<div class="pager-controls">
-             <button type="button" class="pager-btn pager-prev" aria-label="Previous projects">${CHEVRON_L}</button>
-             <div class="pager-dots">${pages.map((_, i) => `<button type="button" class="pager-dot" aria-label="Page ${i + 1} of ${pages.length}"></button>`).join("")}</div>
-             <button type="button" class="pager-btn pager-next" aria-label="Next projects">${CHEVRON_R}</button>
+             <button type="button" class="pager-btn pager-prev" aria-label="${esc(T("pg_prev"))}">${CHEVRON_L}</button>
+             <div class="pager-dots">${pages.map((_, i) => `<button type="button" class="pager-dot" aria-label="${esc(T("pg_page", { i: i + 1, n: pages.length }))}"></button>`).join("")}</div>
+             <button type="button" class="pager-btn pager-next" aria-label="${esc(T("pg_next"))}">${CHEVRON_R}</button>
            </div>`
         : "");
     if (keepFirstItem !== undefined) el.querySelectorAll(".reveal").forEach((n) => n.classList.add("visible"));
@@ -370,12 +379,13 @@ function buildPager(el, list, label) {
 
   render();
   let resizeTimer;
-  window.addEventListener("resize", () => {
+  el._onResize = () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       if (pageSize() !== size) render(current * size);
     }, 150);
-  });
+  };
+  window.addEventListener("resize", el._onResize);
 }
 /* A section is either one plain list of projects, or a list of groups ({ group, projects }).
    Groups become text buttons (tabs) above the cards: the first group shows first,
@@ -385,7 +395,7 @@ function buildSection(el, list, label) {
   const id = (i) => `${el.id}-tab-${i}`;
   el.innerHTML =
     `<div class="tabs reveal" role="tablist" aria-label="${esc(label)}">` +
-    list.map((g, i) => `<button type="button" class="tab" role="tab" id="${id(i)}" aria-controls="${id(i)}-panel">${esc(g.group)}</button>`).join("") +
+    list.map((g, i) => `<button type="button" class="tab" role="tab" id="${id(i)}" data-group="${esc(g.group)}" aria-controls="${id(i)}-panel">${esc(I18N.group(g.group))}</button>`).join("") +
     `</div><div class="tabs-view"><div class="tabs-track">` +
     list.map((g, i) => `<div class="tab-panel" role="tabpanel" id="${id(i)}-panel" aria-labelledby="${id(i)}"><div class="sub-grid"></div></div>`).join("") +
     `</div></div>`;
@@ -436,9 +446,11 @@ async function loadSection(groups) {
 }
 (async function () {
   const [school, personal] = await Promise.all([loadSection(PROJECT_SECTIONS.school), loadSection(PROJECT_SECTIONS.personal)]);
-  if ([...allProjects(school), ...allProjects(personal)].some((p) => p.model)) loadModelViewer();
-  buildSection($("#school-grid"), school, "School projects");
-  buildSection($("#personal-grid"), personal, "Personal projects");
+  const hasModels = [...allProjects(school), ...allProjects(personal)].some((p) => p.model);
+  if (hasModels) { loadModelViewer(); document.addEventListener("consentchange", loadModelViewer); }
+  buildSection($("#school-grid"), school, T("lab_school"));
+  buildSection($("#personal-grid"), personal, T("lab_personal"));
+  relabel();
   document.querySelectorAll("#school-grid .reveal, #personal-grid .reveal").forEach((n) => io.observe(n));
 })();
 
@@ -447,33 +459,45 @@ const box = document.createElement("div");
 box.className = "lightbox";
 box.setAttribute("role", "dialog");
 box.setAttribute("aria-modal", "true");
-box.innerHTML = `<button type="button" class="lightbox-close" aria-label="Close">×</button>
-  <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous image">${CHEVRON_L}</button>
+box.innerHTML = `<button type="button" class="lightbox-close" data-i18n-aria="lb_close" aria-label="${esc(T("lb_close"))}">×</button>
+  <button type="button" class="lightbox-nav lightbox-prev" data-i18n-aria="lb_prev" aria-label="${esc(T("lb_prev"))}">${CHEVRON_L}</button>
   <div class="lightbox-body"></div>
-  <button type="button" class="lightbox-nav lightbox-next" aria-label="Next image">${CHEVRON_R}</button>
+  <button type="button" class="lightbox-nav lightbox-next" data-i18n-aria="lb_next" aria-label="${esc(T("lb_next"))}">${CHEVRON_R}</button>
   <div class="lightbox-caption"></div>`;
 document.body.appendChild(box);
 const boxBody = box.querySelector(".lightbox-body");
 const boxCap = box.querySelector(".lightbox-caption");
 let lastFocus = null;
-let shots = [], shotAt = 0, shotTitle = "";   /* images of the open project (card image + gallery) */
+let shots = [], shotAt = 0, shotTitle = "", shotLic = "";   /* images of the open project (card image + gallery) */
 
+/* Caption under the picture; designs marked with a licence get the full licence notice under it */
+function setCap(text) {
+  boxCap.textContent = text;
+  if (shotLic) {
+    const n = document.createElement("p");
+    n.className = "license-note";
+    n.innerHTML = T("lic_full", { y: shotLic });
+    boxCap.appendChild(n);
+  }
+}
 function showShot(i) {
   shotAt = (i + shots.length) % shots.length;
-  boxBody.innerHTML = `<img src="${shots[shotAt]}" alt="${shotTitle}, image ${shotAt + 1} of ${shots.length}">`;
-  boxCap.textContent = shots.length > 1 ? `${shotTitle} – ${shotAt + 1} / ${shots.length}` : shotTitle;
+  boxBody.innerHTML = `<img src="${shots[shotAt]}" alt="${esc(T("lb_img", { title: shotTitle, i: shotAt + 1, n: shots.length }))}">`;
+  setCap(shots.length > 1 ? `${shotTitle} – ${shotAt + 1} / ${shots.length}` : shotTitle);
 }
 function openViewer(card) {
   const { title, image, video, model, gallery } = card.dataset;
   shots = !model && !video ? [image, ...(gallery ? gallery.split("|") : [])].filter(Boolean) : [];
   shotTitle = title;
+  shotLic = card.dataset.license || "";
+  box.classList.toggle("has-license", !!shotLic);
   box.classList.toggle("has-nav", shots.length > 1);
   if (shots.length) showShot(0);
   else {
     boxBody.innerHTML = model
-      ? `<model-viewer class="lightbox-model" src="${model}" alt="${title}" camera-controls auto-rotate shadow-intensity="1" touch-action="none"></model-viewer>`
+      ? `<model-viewer class="lightbox-model" src="${model}" alt="${esc(title)}" camera-controls auto-rotate shadow-intensity="1" touch-action="none"></model-viewer>`
       : `<video src="${video}" ${image ? `poster="${image}"` : ""} controls autoplay loop playsinline></video>`;
-    boxCap.textContent = model ? `${title} – drag to rotate, scroll or pinch to zoom` : title;
+    setCap(model ? title + T("lb_model") : title);
   }
   track("project: " + title, "Opened project: " + title);
   lastFocus = card;
@@ -492,6 +516,7 @@ document.addEventListener("click", (e) => {
   const card = e.target.closest(".card--open");
   if (card) return openViewer(card);
   if (!box.classList.contains("open")) return;
+  if (e.target.closest(".license-note a[href=\"#contact\"]")) { closeViewer(); return; }   /* then the page jumps to Contact */
   if (e.target.closest(".lightbox-prev")) return showShot(shotAt - 1);
   if (e.target.closest(".lightbox-next")) return showShot(shotAt + 1);
   if (e.target === box || e.target.closest(".lightbox-close")) closeViewer();
@@ -507,8 +532,9 @@ document.addEventListener("keydown", (e) => {
 const hasMail = !!SITE.contact.email;
 if (hasMail) $("#nav-cta").setAttribute("data-contact", "");   // opens the message popup
 
+function buildLinks() {
 const links = [];
-if (hasMail) links.push(`<button type="button" class="btn btn--dark btn--glow" data-contact><span>Send me a message</span></button>`);
+if (hasMail) links.push(`<button type="button" class="btn btn--dark btn--glow" data-contact><span>${esc(T("btn_msg"))}</span></button>`);
 if (SITE.contact.linkedin) links.push(`<a class="btn btn--line" href="${esc(SITE.contact.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>`);
 const dc = (SITE.contact.discord || "").trim();
 if (dc) {
@@ -523,9 +549,11 @@ if (dc) {
   }
 });
 if (SITE.cv) {
-  links.push(`<a class="btn btn--line" href="documents/${encodeURI(SITE.cv)}" download>${esc(SITE.cvLabel || "Download CV")}</a>`);
+  links.push(`<a class="btn btn--line" href="documents/${encodeURI(SITE.cv)}" download>${esc(S("cvLabel") || "Download CV")}</a>`);
 }
 $("#contact-list").innerHTML = links.join("");
+}
+buildLinks();
 /* Ripple on the other contact buttons */
 $("#contact-list").addEventListener("pointerdown", (e) => {
   const b = e.target.closest(".btn--line");
@@ -557,7 +585,7 @@ $("#contact-list").addEventListener("click", (e) => {
     else { a.dataset.go = "1"; a.click(); delete a.dataset.go; }
   }, 450);
 });
-$("#footer-text").textContent = "© " + new Date().getFullYear() + " " + SITE.name;
+$("#footer-text").innerHTML = "© " + new Date().getFullYear() + " " + esc(SITE.name) + ' · <a href="privacy.html" data-i18n="ft_privacy"></a> · <a href="terms.html" data-i18n="ft_terms"></a> · <button type="button" class="linklike" data-consent-open data-i18n="ft_cookie"></button>';
 
 /* ---------- Hamburger menu ---------- */
 const toggle = $("#menu-toggle");
@@ -597,18 +625,19 @@ const modal = document.createElement("div");
 modal.className = "contact-modal";
 modal.setAttribute("role", "dialog");
 modal.setAttribute("aria-modal", "true");
-modal.setAttribute("aria-label", "Send a message");
+modal.setAttribute("data-i18n-aria", "f_aria");
 modal.innerHTML = `
   <div class="contact-box">
-    <button type="button" class="contact-close" aria-label="Close">×</button>
-    <h3>Send me a message</h3>
+    <button type="button" class="contact-close" data-i18n-aria="f_close" aria-label="Stäng">×</button>
+    <h3 data-i18n="f_title">Skicka ett meddelande till mig</h3>
     <form id="contact-form">
-      <label>To<input type="text" id="cf-to" value="${esc(MAIL)}" readonly></label>
-      <label>Your name<input type="text" id="cf-name" autocomplete="name" required></label>
-      <label>Your email<input type="email" id="cf-email" autocomplete="email" required></label>
-      <label>Message<textarea id="cf-message" rows="6" required></textarea></label>
+      <label><span data-i18n="f_to">Till</span><input type="text" id="cf-to" value="${esc(MAIL)}" readonly></label>
+      <label><span data-i18n="f_name">Ditt namn</span><input type="text" id="cf-name" autocomplete="name" required></label>
+      <label><span data-i18n="f_email">Din e-post</span><input type="email" id="cf-email" autocomplete="email" required></label>
+      <label><span data-i18n="f_msg">Meddelande</span><textarea id="cf-message" rows="6" required></textarea></label>
+      <p class="cf-note" data-i18n-html="f_note"></p>
       <input type="text" id="cf-bot" class="cf-bot" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" class="btn btn--dark" id="cf-send">Send</button>
+      <button type="submit" class="btn btn--dark" id="cf-send" data-i18n="f_send">Skicka</button>
       <p class="cf-status" id="cf-status" role="status"></p>
     </form>
   </div>`;
@@ -655,7 +684,7 @@ document.addEventListener("click", (e) => {
   const copy = e.target.closest("[data-copy]");
   if (copy) {
     const text = copy.dataset.copy, old = copy.textContent;
-    const done = () => { copy.textContent = "Copied: " + text; setTimeout(() => (copy.textContent = old), 1800); };
+    const done = () => { copy.textContent = T("copied") + text; setTimeout(() => (copy.textContent = old), 1800); };
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
   }
 });
@@ -674,7 +703,7 @@ cForm.addEventListener("submit", async (e) => {
   if (SITE.contact.formKey) {
     // Sends straight to your inbox through web3forms.com
     cSend.disabled = true;
-    cStatus.textContent = "Sending…";
+    cStatus.textContent = T("f_sending");
     try {
       const r = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -683,12 +712,12 @@ cForm.addEventListener("submit", async (e) => {
       });
       const j = await r.json();
       if (!j.success) throw new Error(j.message || "failed");
-      cStatus.textContent = "Thanks! Your message was sent.";
+      cStatus.textContent = T("f_ok");
       track("message-sent", "Sent a message");
       cForm.reset();
       setTimeout(closeContact, 2200);
     } catch (err) {
-      cStatus.textContent = "Could not send. Please try again or email " + MAIL + ".";
+      cStatus.textContent = T("f_fail", { mail: MAIL });
     }
     cSend.disabled = false;
   } else {
@@ -711,3 +740,63 @@ document.addEventListener("keydown", (e) => {
   else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
+
+
+/* ---------- Language: everything that is built by script changes here when the SV / EN switch is used ---------- */
+function relabel() {
+  [["#school-grid", "lab_school"], ["#personal-grid", "lab_personal"]].forEach(([sel, key]) => {
+    const root = $(sel);
+    if (!root) return;
+    const base = T(key);
+    const tl = root.querySelector(".tabs");
+    if (tl) tl.setAttribute("aria-label", base);
+    root.querySelectorAll(".pager-track").forEach((tr) => {
+      const panel = tr.closest(".tab-panel");
+      const tab = panel && root.querySelector("#" + panel.getAttribute("aria-labelledby"));
+      tr.setAttribute("aria-label", tab ? base + ": " + tab.textContent : base);
+    });
+    root.querySelectorAll(".pager-prev").forEach((b) => b.setAttribute("aria-label", T("pg_prev")));
+    root.querySelectorAll(".pager-next").forEach((b) => b.setAttribute("aria-label", T("pg_next")));
+    root.querySelectorAll(".pager-dots").forEach((d) => {
+      const dots = d.querySelectorAll(".pager-dot");
+      dots.forEach((b, i) => b.setAttribute("aria-label", T("pg_page", { i: i + 1, n: dots.length })));
+    });
+    root.querySelectorAll(".coming-soon").forEach((c) => {
+      c.querySelector("h3").textContent = S("comingSoon");
+      const p = c.querySelector("p");
+      if (p) p.textContent = S("comingSoonText");
+    });
+  });
+}
+function applyLang() {
+  const lang = I18N.lang;
+  I18N.apply();
+  renderAbout(lang);
+  renderBand(lang);
+  /* hero */
+  $("#hello").setAttribute("aria-label", S("hello"));
+  $("#hello").innerHTML = [...S("hello")].map((c, i) => `<span class="hl" aria-hidden="true" style="--i:${i}">${esc(c)}</span>`).join("");
+  $("#role").textContent = S("role") + " – " + S("tagline");
+  $("#subtitle").textContent = S("subtitle");
+  document.querySelectorAll("#stats .stat span").forEach((el, i) => { el.textContent = statLabel(SITE.stats[i], i); });
+  ["#hello", "#role", "#subtitle", "#stats"].forEach((s) => $(s).setAttribute("lang", lang));
+  drawBgWord();
+  /* project cards */
+  document.querySelectorAll("[data-pid]").forEach((card) => {
+    const p = loc(ALLP[card.dataset.pid]);
+    const h = card.querySelector("h3"), tx = card.querySelector("p"), im = card.querySelector("img");
+    if (h) h.textContent = p.title;
+    if (tx) tx.textContent = p.text;
+    if (im) im.alt = p.title;
+    if (card.dataset.title !== undefined) card.dataset.title = p.title;
+    card.querySelectorAll(".tag[data-tag]").forEach((t) => { const tip = tagTip(t.dataset.tag); if (tip) t.dataset.tip = tip; });
+    card.querySelectorAll(".tag[data-camera]").forEach((t) => { t.dataset.tip = T("cam_tip"); });
+  });
+  document.querySelectorAll(".tab[data-group]").forEach((t) => { t.textContent = I18N.group(t.dataset.group); });
+  relabel();
+  /* contact and footer */
+  buildLinks();
+  if (modal.classList.contains("open")) cStatus.textContent = "";
+}
+document.addEventListener("langchange", applyLang);
+applyLang();

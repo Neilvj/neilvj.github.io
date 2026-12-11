@@ -117,3 +117,7 @@ summary { cursor: pointer; font-weight: 500; padding: .4rem 0; }
 /* Share on LinkedIn */
 .sharetext { min-height: 220px; margin-top: .2rem; }
 .sharelang { margin: .8rem 0 .5rem; }
+
+.chkrow { display: flex; gap: .6rem; align-items: flex-start; margin: 1rem 0 .4rem; }
+.chkrow input { width: 22px; height: 22px; flex: none; margin-top: .1rem; }
+.chkrow span { font-size: .95rem; }

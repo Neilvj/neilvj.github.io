@@ -14,7 +14,11 @@
     ],
     "model": "",
     "video": "helmet-hook-v2.mp4",
-    "camera": ""
+    "camera": "",
+    "sv": {
+      "title": "Hjälmkrok",
+      "text": "Väggkrok för cykelhjälm och ryggsäck, konstruerad för cirka 9 kg. Svalsvansfästet gör att väggskruvarna förblir dolda. Utskriven i PLA med 3–4 walls."
+    }
   },
   {
     "title": "Lightweight bottle cage",
@@ -30,7 +34,11 @@
     ],
     "model": "",
     "video": "",
-    "camera": ""
+    "camera": "",
+    "sv": {
+      "title": "Lätt flaskhållare",
+      "text": "Sidladdad flaskhållare för cyklister som vill spara varje gram. Konstruerad för PA12-CF och testutskriven i PLA (4 walls, 15 % infill), där den väger 43,23 g."
+    }
   },
   {
     "title": "Phone and tablet stand",
@@ -47,7 +55,11 @@
     ],
     "model": "",
     "video": "",
-    "camera": ""
+    "camera": "",
+    "sv": {
+      "title": "Mobil- och surfplattestativ",
+      "text": "Skrivbordsstativ för mobil eller surfplatta med ett spår som håller S Pen. Klicka för att se utskriften."
+    }
   },
   {
     "title": "Sd Case",
@@ -63,7 +75,11 @@
     ],
     "model": "",
     "video": "",
-    "camera": ""
+    "camera": "",
+    "en": {
+      "title": "Sd Case",
+      "text": "A practical 3D-printed storage case designed to keep memory cards and a reader together in one place. The case has 4 dedicated slots for microSD cards and a custom space for a Nedis USB card reader."
+    }
   },
   {
     "title": "Desk shelf supports",
@@ -80,7 +96,11 @@
     ],
     "model": "",
     "video": "",
-    "camera": ""
+    "camera": "",
+    "sv": {
+      "title": "Stöd till skrivbordshylla",
+      "text": "Printade sidostöd med cirkelgaller som bär en monitorhylla i trä. Klicka för att se utskriften."
+    }
   },
   {
     "title": "Keytabs",
@@ -97,6 +117,10 @@
     ],
     "model": "",
     "video": "",
-    "camera": ""
+    "camera": "",
+    "sv": {
+      "title": "Keytabs",
+      "text": "Keytabs för d12-tangenter."
+    }
   }
 ]

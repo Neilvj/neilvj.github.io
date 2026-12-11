@@ -470,6 +470,7 @@
       mediaArea.querySelectorAll("label.filebtn").forEach((l) => { l.style.margin = "0"; });
     }
 
+    const licenseBox = h("input", { type: "checkbox", checked: !!d.license, onchange: () => { d.license = licenseBox.checked; } });
     const camera = h("input", { type: "text", value: d.camera || "", oninput: () => { d.camera = camera.value; } });
     const link = h("input", { type: "text", value: d.link || "", placeholder: "https://… or a PDF", oninput: () => { d.link = link.value; } });
     const groupSel = isGrouped ? h("select", { onchange: () => { groupIdx = Number(groupSel.value); } },
@@ -484,6 +485,7 @@
       h("label", {}, "Description ", h("span", { class: "hint", text: "(1–2 sentences)" })), text,
       h("label", {}, "Tags ", h("span", { class: "hint", text: "(separate with commas, or tap below)" })), tagInput, pills,
       h("label", {}, "Photos ", h("span", { class: "hint", text: "(the first one is the thumbnail on the card; tap ★ to choose another)" })), photosArea,
+      h("label", { class: "chkrow" }, licenseBox, h("span", { text: "Protect this design: show the licence notice (© Neil Ramnarine, CC BY-NC-ND 4.0, personal use only)" })),
       h("details", { open: hasOptional },
         h("summary", { text: "More: video, 3D model, camera, link" }),
         mediaArea,
@@ -507,6 +509,8 @@
       if (!d.title.trim()) { showErr("Give the project a title."); title.focus(); return; }
       d.title = d.title.trim();
       d.image = photos[0] || ""; d.gallery = photos.slice(1);
+      if (d.license) { d.license = true; if (!d.licenseYear) d.licenseYear = String(new Date().getFullYear()); }
+      else { delete d.license; delete d.licenseYear; }
       const clean = IO.cleanProject(d);
       const target = sec[isGrouped ? groupIdx : 0].projects;
       const remember = (kind) => { S.share = S.share.filter((x) => x.title !== (existing ? existing.title : clean.title) && x.title !== clean.title); S.share.push({ title: clean.title, p: clean, kind: kind }); };

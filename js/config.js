@@ -105,6 +105,31 @@ const SITE = {
     "Creality Print":"The slicer that turns a 3D model into printer instructions."
   },
 
+  // Swedish versions of the texts above (Swedish is the main language of the site; the English texts are the second language).
+  // Anything not listed here falls back to the English setting.
+  sv: {
+    hello: "Hej",
+    role: "Student i 3D-printteknik",
+    tagline: "Från elritningar till printade prototyper",
+    subtitle: "Ingenjörserfarenhet möter additiv tillverkning.",
+    stats: ["År av praktisk 3D-printing hemma", "År som elkraftsingenjör"],
+    cvLabel: "Ladda ner CV",
+    comingSoon: "Kommer snart",
+    comingSoonText: "",
+    tagInfo: {
+      "Fusion":    "Autodesk Fusion: CAD-programmet jag konstruerar delar i.",
+      "Render":    "En realistisk bild av den färdiga 3D-modellen, gjord före utskrift.",
+      "Animation": "En kort video som visar hur konstruktionen rör sig eller monteras.",
+      "FDM":       "Utskrift där plastfilament smälts och läggs lager för lager.",
+      "Resin":     "Utskrift där flytande resin härdas med ljus. Mycket fina detaljer.",
+      "PLA":       "Ett lättprintat, växtbaserat plastfilament.",
+      "PETG":      "Ett segare filament som tål värme och fukt bättre.",
+      "Scan":      "En 3D-skanning: ett verkligt föremål fångat digitalt.",
+      "OrcaSlicer":"Slicern som omvandlar en 3D-modell till printerinstruktioner.",
+      "Creality Print":"Slicern som omvandlar en 3D-modell till printerinstruktioner."
+    }
+  },
+
   // Shown in an empty project section (for example Personal Projects)
   comingSoon: "Coming soon",
   comingSoonText: "",                  // optional line under "Coming soon"

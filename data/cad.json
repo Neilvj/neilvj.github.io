@@ -10,7 +10,11 @@
     "gallery": [],
     "model": "",
     "video": "",
-    "camera": ""
+    "camera": "",
+    "sv": {
+      "title": "Parfymflaska",
+      "text": "Fasetterad glasflaska med trälock och metallring."
+    }
   },
   {
     "title": "Arch bridge",
@@ -23,7 +27,11 @@
     "gallery": [],
     "model": "",
     "video": "",
-    "camera": ""
+    "camera": "",
+    "sv": {
+      "title": "Bågbro",
+      "text": "Bågbro med fackverkskonstruktion mellan bågarna."
+    }
   },
   {
     "title": "Phone case",
@@ -36,7 +44,11 @@
     "gallery": [],
     "model": "",
     "video": "",
-    "camera": ""
+    "camera": "",
+    "sv": {
+      "title": "Mobilskal",
+      "text": "Skal i bumper-stil med öppningar för knappar och portar."
+    }
   },
   {
     "title": "Propeller",
@@ -49,7 +61,11 @@
     "gallery": [],
     "model": "",
     "video": "",
-    "camera": ""
+    "camera": "",
+    "sv": {
+      "title": "Propeller",
+      "text": "Trebladig propeller med slät nav, konstruerad i Fusion."
+    }
   },
   {
     "title": "Grip handle with name",
@@ -62,7 +78,11 @@
     "gallery": [],
     "model": "",
     "video": "",
-    "camera": ""
+    "camera": "",
+    "sv": {
+      "title": "Grepphandtag med namn",
+      "text": "Räfflat grepp med infällt namn, konstruerat i Fusion."
+    }
   },
   {
     "title": "Gingerbread house",
@@ -75,7 +95,11 @@
     "gallery": [],
     "model": "",
     "video": "",
-    "camera": ""
+    "camera": "",
+    "sv": {
+      "title": "Pepparkakshus",
+      "text": "Litet hus med urskurna fönster som släpper igenom ljuset."
+    }
   },
   {
     "title": "Playground structure",
@@ -88,6 +112,10 @@
     "gallery": [],
     "model": "",
     "video": "playground-animation.mp4",
-    "camera": ""
+    "camera": "",
+    "sv": {
+      "title": "Lekställning",
+      "text": "Rörlig lekställning. Klicka för att se animationen."
+    }
   }
 ]
