@@ -292,10 +292,12 @@ function cardHtml(src) {
     return `<span class="tag" data-tag="${esc(t)}"${tip ? ` data-tip="${esc(tip)}"` : ""}>${esc(t)}</span>`;
   }).join("");
   const camera = p.camera ? `<span class="tag" data-camera data-tip="${esc(T("cam_tip"))}">${esc(p.camera)}</span>` : "";
-  const inner = `<div class="card-img">${img}${arrow}</div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="tags">${tags}${camera}</div>`;
+  const year = p.license ? String(p.licenseYear || new Date().getFullYear()) : "";
+  const lic = year ? `<p class="card-license">${esc(T("lic_card", { y: year }))}</p>` : "";
+  const inner = `<div class="card-img">${img}${arrow}</div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${lic}<div class="tags">${tags}${camera}</div>`;
   if (p.link) return `<a class="card reveal" data-pid="${pid}" href="${esc(p.link)}" target="_blank" rel="noopener">${inner}</a>`;
   if (p.image || p.video || p.model) {
-    return `<button type="button" class="card card--open reveal" data-pid="${pid}" data-title="${esc(p.title)}" data-image="${esc(filePath("images", p.image))}" data-video="${esc(filePath("animation", p.video))}" data-model="${esc(filePath("models", p.model))}" data-gallery="${esc(asList(p.gallery).map((g) => filePath("images", g)).join("|"))}">${inner}</button>`;
+    return `<button type="button" class="card card--open reveal" data-pid="${pid}" data-title="${esc(p.title)}" data-license="${esc(year)}" data-image="${esc(filePath("images", p.image))}" data-video="${esc(filePath("animation", p.video))}" data-model="${esc(filePath("models", p.model))}" data-gallery="${esc(asList(p.gallery).map((g) => filePath("images", g)).join("|"))}">${inner}</button>`;
   }
   return `<div class="card reveal" data-pid="${pid}">${inner}</div>`;
 }
@@ -466,24 +468,36 @@ document.body.appendChild(box);
 const boxBody = box.querySelector(".lightbox-body");
 const boxCap = box.querySelector(".lightbox-caption");
 let lastFocus = null;
-let shots = [], shotAt = 0, shotTitle = "";   /* images of the open project (card image + gallery) */
+let shots = [], shotAt = 0, shotTitle = "", shotLic = "";   /* images of the open project (card image + gallery) */
 
+/* Caption under the picture; designs marked with a licence get the full licence notice under it */
+function setCap(text) {
+  boxCap.textContent = text;
+  if (shotLic) {
+    const n = document.createElement("p");
+    n.className = "license-note";
+    n.innerHTML = T("lic_full", { y: shotLic });
+    boxCap.appendChild(n);
+  }
+}
 function showShot(i) {
   shotAt = (i + shots.length) % shots.length;
   boxBody.innerHTML = `<img src="${shots[shotAt]}" alt="${esc(T("lb_img", { title: shotTitle, i: shotAt + 1, n: shots.length }))}">`;
-  boxCap.textContent = shots.length > 1 ? `${shotTitle} – ${shotAt + 1} / ${shots.length}` : shotTitle;
+  setCap(shots.length > 1 ? `${shotTitle} – ${shotAt + 1} / ${shots.length}` : shotTitle);
 }
 function openViewer(card) {
   const { title, image, video, model, gallery } = card.dataset;
   shots = !model && !video ? [image, ...(gallery ? gallery.split("|") : [])].filter(Boolean) : [];
   shotTitle = title;
+  shotLic = card.dataset.license || "";
+  box.classList.toggle("has-license", !!shotLic);
   box.classList.toggle("has-nav", shots.length > 1);
   if (shots.length) showShot(0);
   else {
     boxBody.innerHTML = model
       ? `<model-viewer class="lightbox-model" src="${model}" alt="${esc(title)}" camera-controls auto-rotate shadow-intensity="1" touch-action="none"></model-viewer>`
       : `<video src="${video}" ${image ? `poster="${image}"` : ""} controls autoplay loop playsinline></video>`;
-    boxCap.textContent = model ? title + T("lb_model") : title;
+    setCap(model ? title + T("lb_model") : title);
   }
   track("project: " + title, "Opened project: " + title);
   lastFocus = card;
@@ -502,6 +516,7 @@ document.addEventListener("click", (e) => {
   const card = e.target.closest(".card--open");
   if (card) return openViewer(card);
   if (!box.classList.contains("open")) return;
+  if (e.target.closest(".license-note a[href=\"#contact\"]")) { closeViewer(); return; }   /* then the page jumps to Contact */
   if (e.target.closest(".lightbox-prev")) return showShot(shotAt - 1);
   if (e.target.closest(".lightbox-next")) return showShot(shotAt + 1);
   if (e.target === box || e.target.closest(".lightbox-close")) closeViewer();

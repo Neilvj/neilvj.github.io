@@ -20,6 +20,8 @@
       lab_school: "Skolprojekt", lab_personal: "Egna projekt",
       ft_privacy: "Integritet och cookies", ft_terms: "Villkor", ft_cookie: "Cookie-inställningar",
       cam_tip: "Kameran som användes för skanningen.",
+      lic_card: "© {y} Neil Ramnarine · CC BY-NC-ND 4.0",
+      lic_full: '© {y} Neil Ramnarine. Licensierad under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a>. Fri att ladda ner och printa för personligt, icke-kommersiellt bruk. Försäljning av prints, vidaredistribution av filer och annan kommersiell användning kräver en separat kommersiell licens – <a href="#contact">kontakta mig för licensfrågor</a> (<a href="mailto:neilvj.inbox@gmail.com">neilvj.inbox@gmail.com</a>).',
       doc_title: "Neil Ramnarine – student i 3D-printteknik | Portfolio"
     },
     en: {
@@ -38,6 +40,8 @@
       lab_school: "School projects", lab_personal: "Personal projects",
       ft_privacy: "Privacy & cookies", ft_terms: "Terms", ft_cookie: "Cookie settings",
       cam_tip: "The camera used for this scan.",
+      lic_card: "© {y} Neil Ramnarine · CC BY-NC-ND 4.0",
+      lic_full: '© {y} Neil Ramnarine. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a>. Free to download and print for personal, non-commercial use only. Selling prints, redistributing files or any other commercial use requires a separate commercial license – <a href="#contact">contact me for licensing</a> (<a href="mailto:neilvj.inbox@gmail.com">neilvj.inbox@gmail.com</a>).',
       doc_title: "Neil Ramnarine – 3D printing technology student | Portfolio"
     }
   };

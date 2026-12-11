@@ -467,3 +467,13 @@ button.btn { cursor: pointer; font: inherit; font-size: .95rem; }
 .lang-switch--header { margin: 0 0 0 1rem; align-items: center; }
 .lang-switch--header .lang-btn { min-width: 44px; min-height: 36px; }
 @media (max-width: 860px) { .lang-switch--header { margin: 1rem var(--page-padding) 1.25rem; justify-content: flex-start; } }
+
+/* Licence notice on designs that are marked as protected */
+.card .card-license { font-size: var(--size-small); margin: .35rem 0 0; opacity: .8; }
+.lightbox-caption .license-note { font-size: var(--size-small); max-width: 62ch; margin: .7rem auto 0; line-height: 1.5; }
+.lightbox-caption .license-note a { color: inherit; text-underline-offset: .2em; }
+.lightbox-caption { text-align: center; max-width: min(900px, 100%); }
+.lightbox.has-license { padding-bottom: .75rem; gap: .6rem; }
+.lightbox.has-license .lightbox-body, .lightbox.has-license .lightbox-body img, .lightbox.has-license .lightbox-body video { max-height: calc(100vh - 15rem); }
+.lightbox.has-license .lightbox-body .lightbox-model { height: min(60vh, calc(100vh - 15rem)); }
+.lightbox.has-license .lightbox-caption { max-height: 9rem; overflow: auto; }

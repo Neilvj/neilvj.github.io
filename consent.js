@@ -61,8 +61,25 @@
     apply();
   }
 
-  var box = null, lastFocus = null;
-  function close() { if (box) { box.remove(); box = null; } if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  var box = null, lastFocus = null, backdrop = null, blocked = [];
+  /* First visit: the page behind the popup is dimmed, blurred and cannot be used until a choice is made.
+     Not on the privacy and terms pages, so the policy can be read before choosing. */
+  function block() {
+    if (backdrop || document.body.classList.contains("legal-page")) return;
+    backdrop = document.createElement("div");
+    backdrop.className = "consent-backdrop";
+    document.body.appendChild(backdrop);
+    document.body.style.overflow = "hidden";
+    blocked = [].filter.call(document.body.children, function (e) { return e !== backdrop && e !== box && e.tagName !== "SCRIPT" && !e.inert; });
+    blocked.forEach(function (e) { e.inert = true; });
+  }
+  function unblock() {
+    if (!backdrop) return;
+    backdrop.remove(); backdrop = null;
+    blocked.forEach(function (e) { e.inert = false; }); blocked = [];
+    document.body.style.overflow = "";
+  }
+  function close() { if (box) { box.remove(); box = null; } unblock(); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   function open() {
     if (box) return;
     pick();
@@ -70,8 +87,10 @@
     box = document.createElement("div");
     box.className = "consent";
     box.setAttribute("role", "dialog");
+    if (!state) box.setAttribute("aria-modal", "true");
     box.setAttribute("aria-labelledby", "consent-title");
     box.innerHTML =
+      (window.I18N && !document.body.classList.contains("legal-page") ? '<div class="consent-lang" role="group" aria-label="Språk / Language"><button type="button" data-l="sv" lang="sv" aria-pressed="' + (I18N.lang === "sv") + '">SV</button><button type="button" data-l="en" lang="en" aria-pressed="' + (I18N.lang === "en") + '">EN</button></div>' : '') +
       '<h2 id="consent-title">' + T.title + '</h2><p>' + T.text + '</p>' +
       '<label><input type="checkbox" id="c-stats"> ' + T.stats + '</label>' +
       '<label><input type="checkbox" id="c-google"> ' + T.google + '</label>' +
@@ -82,6 +101,8 @@
     box.querySelector("#c-stats").checked = !!(state && state.stats);
     box.querySelector("#c-google").checked = !!(state && state.google);
     box.addEventListener("click", function (e) {
+      var lb = e.target.closest("button[data-l]");
+      if (lb) { I18N.set(lb.dataset.l); return; }
       var b = e.target.closest("button[data-c]"); if (!b) return;
       var c = b.dataset.c;
       if (c === "accept") save(true, true);
@@ -90,6 +111,7 @@
     });
     box.addEventListener("keydown", function (e) { if (e.key === "Escape" && state) close(); });
     document.body.appendChild(box);
+    if (!state) block();
     box.querySelector('[data-c="reject"]').focus();
   }
   document.addEventListener("click", function (e) {
@@ -99,7 +121,7 @@
   document.addEventListener("langchange", function () {
     if (!box) return;
     var st = box.querySelector("#c-stats").checked, go = box.querySelector("#c-google").checked;
-    box.remove(); box = null; open();
+    var keep = backdrop; box.remove(); box = null; if (keep) { backdrop = null; blocked.forEach(function (e) { e.inert = false; }); blocked = []; keep.remove(); document.body.style.overflow = ""; } open();
     box.querySelector("#c-stats").checked = st; box.querySelector("#c-google").checked = go;
   });
 
