@@ -8,7 +8,7 @@
       nav_about: "Om mig", nav_school: "Skolprojekt", nav_personal: "Egna projekt", nav_contact: "Kontakt",
       school_h: "Skolprojekt", school_p: "Kursarbeten och experiment.",
       personal_eb: "På min fritid", personal_h: "Egna projekt", personal_p: "Saker jag konstruerar och printar åt mig själv.",
-      contact_eb: "Kontakt", contact_h: "Låt oss prata",
+      contact_eb: "Kontakt", contact_h: "Kontakta mig",
       lang_group: "Språk", lang_sv: "Svenska", lang_en: "English",
       btn_msg: "Skicka ett meddelande",
       f_aria: "Skicka ett meddelande", f_title: "Skicka ett meddelande till mig", f_to: "Till", f_name: "Ditt namn", f_email: "Din e-post", f_msg: "Meddelande", f_send: "Skicka", f_close: "Stäng",

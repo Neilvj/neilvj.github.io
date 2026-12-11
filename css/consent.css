@@ -14,3 +14,10 @@
 model-viewer:not(:defined) { display: flex; align-items: center; justify-content: center; min-height: 160px; text-align: center; padding: 1rem; background: var(--color-bg-soft); color: var(--color-text-soft); font-size: var(--size-small); }
 model-viewer:not(:defined)::after { content: "3D-förhandsvisningen kräver Google-tjänster. Tillåt dem under Cookie-inställningar i sidfoten."; }
 html[lang="en"] model-viewer:not(:defined)::after { content: "3D preview needs Google services. Allow them under Cookie settings in the footer."; }
+
+/* First visit: the page behind the popup is dimmed and blurred until a choice is made */
+.consent-backdrop { position: fixed; inset: 0; z-index: 190; background: rgba(20,20,20,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.consent[aria-modal="true"] { left: 50%; right: auto; bottom: auto; top: 50%; transform: translate(-50%, -50%); width: calc(100% - 2rem); max-width: 520px; max-height: calc(100vh - 2rem); overflow: auto; }
+.consent-lang { display: flex; gap: .4rem; justify-content: flex-end; margin-bottom: .4rem; }
+.consent-lang button { font: inherit; font-size: var(--size-small); min-width: 44px; min-height: 36px; border-radius: var(--radius-pill); border: 1px solid var(--color-dark); background: transparent; color: var(--color-dark); cursor: pointer; }
+.consent-lang button[aria-pressed="true"] { background: var(--color-dark); color: var(--color-on-dark); }
