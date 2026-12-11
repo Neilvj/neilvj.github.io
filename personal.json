@@ -1,0 +1,85 @@
+[
+  {
+    "title": "Phone and tablet stand",
+    "text": "Desk stand for a phone or tablet with a groove that holds the S Pen. Click to see the print.",
+    "tags": [
+      "Fusion",
+      "Creality Print",
+      "FDM"
+    ],
+    "image": "tablet-stand-slicer.jpg",
+    "gallery": [
+      "tablet-stand-print.jpg",
+      "tablet-stand-in-use.jpg"
+    ],
+    "model": "",
+    "video": "",
+    "camera": "",
+    "sv": {
+      "title": "Mobil- och surfplattestativ",
+      "text": "Skrivbordsstativ för mobil eller surfplatta med ett spår som håller S Pen. Klicka för att se utskriften."
+    }
+  },
+  {
+    "title": "Desk shelf supports",
+    "text": "Printed side supports with a circle lattice that carry a wooden monitor shelf. Click to see the print.",
+    "tags": [
+      "Fusion",
+      "Creality Print",
+      "FDM"
+    ],
+    "image": "desk-shelf-slicer.jpg",
+    "gallery": [
+      "desk-shelf-desk.jpg",
+      "desk-shelf-lattice.jpg"
+    ],
+    "model": "",
+    "video": "",
+    "camera": "",
+    "sv": {
+      "title": "Stöd till skrivbordshylla",
+      "text": "Printade sidostöd med cirkelgaller som bär en monitorhylla i trä. Klicka för att se utskriften."
+    }
+  },
+  {
+    "title": "Keytabs",
+    "text": "Keytabs for d12 keys.",
+    "tags": [
+      "Fusion",
+      "FDM",
+      "OrcaSlicer"
+    ],
+    "image": "keytabs-2.jpg",
+    "gallery": [
+      "keytabs.jpg",
+      "keytabs-3.jpg"
+    ],
+    "model": "",
+    "video": "",
+    "camera": "",
+    "sv": {
+      "title": "Keytabs",
+      "text": "Keytabs för d12-tangenter."
+    }
+  },
+  {
+    "title": "Sd Case",
+    "text": "Ett praktiskt, 3D-printat förvaringsfodral designat för att hålla minneskort och läsare samlade på ett ställe. Fodralet har 4 dedikerade fack för microSD-kort samt ett anpassat utrymme för en Nedis USB-kortläsare.",
+    "tags": [
+      "OrcaSlicer",
+      "Fusion",
+      "FDM"
+    ],
+    "image": "sd-case.jpg",
+    "gallery": [
+      "sd-case-2.jpg"
+    ],
+    "model": "",
+    "video": "",
+    "camera": "",
+    "en": {
+      "title": "Sd Case",
+      "text": "A practical 3D-printed storage case designed to keep memory cards and a reader together in one place. The case has 4 dedicated slots for microSD cards and a custom space for a Nedis USB card reader."
+    }
+  }
+]

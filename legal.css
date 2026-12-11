@@ -1,0 +1,23 @@
+/* Privacy and terms pages. Colours, sizes and font come from css/theme.css. */
+body.legal-page { margin: 0; font-family: var(--font-main); font-weight: var(--weight-body); color: var(--color-text); background: var(--color-bg); font-size: var(--size-body); line-height: 1.6; }
+.legal-bar { background: var(--color-dark); color: var(--color-on-dark); }
+.legal-bar .legal-bar-in { max-width: var(--page-width); margin: 0 auto; padding: 0 var(--page-padding); min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.legal-bar a { color: var(--color-on-dark); text-decoration: none; }
+.legal-bar a:hover, .legal-bar a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+.legal-lang { display: flex; gap: .4rem; }
+.legal-lang button { font: inherit; font-size: var(--size-small); background: transparent; color: var(--color-on-dark); border: 1px solid rgba(255,255,255,.55); border-radius: var(--radius-pill); padding: .3rem .95rem; min-height: 36px; cursor: pointer; }
+.legal-lang button[aria-pressed="true"] { background: var(--color-on-dark); color: var(--color-dark); }
+.legal { max-width: 760px; margin: 0 auto; padding: var(--section-space) var(--page-padding); }
+.legal[hidden] { display: none; }
+.legal h1 { font-size: var(--size-h2); margin: 0 0 .6rem; }
+.legal h2 { font-size: var(--size-h3); margin: 2.2rem 0 .5rem; }
+.legal p, .legal li { color: var(--color-text-soft); }
+.legal ul { padding-left: 1.2rem; }
+.legal li { margin: .3rem 0; }
+.legal a { color: var(--color-text); text-underline-offset: .2em; }
+.legal .updated { font-size: var(--size-small); }
+.legal .short { background: var(--bg-about); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1.5rem 0; }
+.legal .short p { margin: 0; color: var(--color-text); }
+.legal-foot { border-top: 1px solid var(--color-line); background: var(--bg-footer); font-size: var(--size-small); color: var(--color-text-soft); }
+.legal-foot div { max-width: var(--page-width); margin: 0 auto; padding: 1.5rem var(--page-padding); }
+.legal-foot a { color: inherit; text-underline-offset: .2em; }

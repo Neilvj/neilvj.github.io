@@ -1,0 +1,16 @@
+/* Consent popup (js/consent.js). Colours and sizes come from css/theme.css. */
+.consent { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 200; max-width: 480px; margin-right: auto; background: var(--color-bg); color: var(--color-text); border-radius: var(--radius); box-shadow: 0 10px 40px rgba(0,0,0,.28); padding: 1.25rem 1.4rem; font-family: var(--font-main); font-size: var(--size-small); line-height: 1.5; }
+.consent h2 { font-size: var(--size-h3); margin: 0 0 .5rem; }
+.consent p { margin: 0 0 .8rem; color: var(--color-text-soft); }
+.consent label { display: flex; gap: .6rem; align-items: center; min-height: 32px; margin: .1rem 0; }
+.consent input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--color-dark); }
+.consent-btns { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .8rem; }
+.consent-btns button { flex: 1 1 auto; font: inherit; font-size: var(--size-small); min-height: 44px; padding: .5rem 1rem; border-radius: var(--radius-pill); border: 1px solid var(--color-dark); background: transparent; color: var(--color-dark); cursor: pointer; }
+.consent-btns button[data-c="accept"], .consent-btns button[data-c="reject"] { background: var(--color-dark); color: var(--color-on-dark); }
+.consent a { color: var(--color-text); text-underline-offset: .2em; }
+.consent button:focus-visible, .consent input:focus-visible, .consent a:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.linklike { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+/* 3D viewer is not loaded until the visitor allows Google services */
+model-viewer:not(:defined) { display: flex; align-items: center; justify-content: center; min-height: 160px; text-align: center; padding: 1rem; background: var(--color-bg-soft); color: var(--color-text-soft); font-size: var(--size-small); }
+model-viewer:not(:defined)::after { content: "3D-förhandsvisningen kräver Google-tjänster. Tillåt dem under Cookie-inställningar i sidfoten."; }
+html[lang="en"] model-viewer:not(:defined)::after { content: "3D preview needs Google services. Allow them under Cookie settings in the footer."; }

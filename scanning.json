@@ -1,0 +1,60 @@
+[
+  {
+    "title": "Perisphinctes fossil",
+    "text": "Scanned and compiled with RealityScan and Blender. Click to rotate and zoom.",
+    "tags": [
+      "Scan",
+      "RealityScan",
+      "Blender"
+    ],
+    "image": "perisphinctes-fossil.jpg",
+    "gallery": [],
+    "model": "fossil-2.glb",
+    "video": "",
+    "camera": "Sony Xperia 1 VII",
+    "sv": {
+      "title": "Perisphinctes-fossil",
+      "text": "Skannad och sammanställd med RealityScan och Blender. Klicka för att rotera och zooma."
+    }
+  },
+  {
+    "title": "Painted sculpture",
+    "text": "Photogrammetry scan from 128 photos, compiled with RealityScan and Blender. Click to rotate and zoom.",
+    "tags": [
+      "Scan",
+      "RealityScan",
+      "Blender"
+    ],
+    "image": "painted-sculpture.jpg",
+    "gallery": [],
+    "model": "Statue_large.glb",
+    "video": "",
+    "camera": "Nikon D7200 + Nikkor 17-55mm DX",
+    "sv": {
+      "title": "Målad skulptur",
+      "text": "Fotogrammetriskanning av 128 foton, sammanställd med RealityScan och Blender. Klicka för att rotera och zooma."
+    }
+  },
+  {
+    "title": "THE lady",
+    "text": "A 30 cm statue captured in 3D with a Raptor Pro scanner, scaled down to a 3 cm miniature, sliced in OrcaSlicer, and 3D printed on a K2—showing how fine details hold up at 10% scale.",
+    "tags": [
+      "OrcaSlicer",
+      "Fusion",
+      "Scan",
+      "RealityScan",
+      "FDM"
+    ],
+    "image": "the-lady.jpg",
+    "gallery": [
+      "the-lady-2.jpg"
+    ],
+    "model": "",
+    "video": "",
+    "camera": "",
+    "sv": {
+      "title": "THE lady",
+      "text": "En 30 cm hög staty skannad i 3D med en Raptor Pro-skanner, skalad ner till en miniatyr på 3 cm, slicead i OrcaSlicer och 3D-printad på en K2 – ett test av hur fina detaljer klarar sig i 10 % skala."
+    }
+  }
+]

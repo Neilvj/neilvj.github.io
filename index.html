@@ -1,26 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv" data-title-key="doc_title">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Neil Ramnarine – 3D printing technology student | Portfolio</title>
-  <meta name="description" content="Portfolio of Neil Ramnarine, 3D printing technology student: school projects, personal projects and background.">
+  <title>Neil Ramnarine – student i 3D-printteknik | Portfolio</title>
+  <meta name="description" content="Portfolio för Neil Ramnarine, student i 3D-printteknik: skolprojekt, egna projekt och bakgrund.">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Neil Ramnarine">
-  <meta property="og:title" content="Neil Ramnarine – 3D printing technology student">
-  <meta property="og:description" content="Portfolio: school projects, personal projects and background in 3D printing and additive manufacturing.">
+  <meta property="og:title" content="Neil Ramnarine – student i 3D-printteknik">
+  <meta property="og:description" content="Portfolio: skolprojekt, egna projekt och bakgrund inom 3D-printing och additiv tillverkning.">
   <meta property="og:url" content="https://neilvj.github.io/">
   <meta property="og:image" content="https://neilvj.github.io/images/og-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://neilvj.github.io/images/og-preview.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/consent.css">
   <style>
     /* Loading screen: inline so it shows before the rest of the site arrives. Appears only if loading takes more than 0.4 s */
     #loader { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: #fff; opacity: 0; animation: loader-in .3s .4s forwards; transition: visibility .4s; }
@@ -38,7 +36,7 @@
   </style>
 </head>
 <body>
-  <div id="loader" role="status" aria-label="Loading"><div class="tetris"><i class="t1"></i><i class="t2"></i><i class="t3"></i></div></div>
+  <div id="loader" role="status" aria-label="Laddar"><div class="tetris"><i class="t1"></i><i class="t2"></i><i class="t3"></i></div></div>
   <noscript><style>#loader { display: none; }</style></noscript>
 
   <header class="site-header">
@@ -50,17 +48,21 @@
         </svg>
       </button>
       <nav class="nav" id="nav">
-        <a href="#about">About</a>
-        <a href="#school">School Projects</a>
-        <a href="#personal">Personal Projects</a>
-        <a href="#contact" class="nav-cta" id="nav-cta">Contact <span class="nav-arrow" aria-hidden="true">→</span></a>
+        <a href="#about" data-i18n="nav_about">Om mig</a>
+        <a href="#school" data-i18n="nav_school">Skolprojekt</a>
+        <a href="#personal" data-i18n="nav_personal">Egna projekt</a>
+        <a href="#contact" class="nav-cta" id="nav-cta"><span data-i18n="nav_contact">Kontakt</span> <span class="nav-arrow" aria-hidden="true">→</span></a>
+        <div class="lang-switch lang-switch--dark lang-switch--header" role="group" aria-label="Språk / Language">
+          <button type="button" class="lang-btn" data-lang="sv" lang="sv" aria-label="Svenska" aria-pressed="true">SV</button>
+          <button type="button" class="lang-btn" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
       </nav>
     </div>
   </header>
 
   <main id="top">
     <noscript>
-      <p class="noscript-note">Neil Ramnarine – 3D printing technology student at Xenter YH, previously an electrical power engineer. This page needs JavaScript to show projects, the CV and the contact form. LinkedIn: <a href="https://www.linkedin.com/in/neilvj">linkedin.com/in/neilvj</a></p>
+      <p class="noscript-note">Neil Ramnarine – student i 3D-printteknik på Xenter YH, tidigare elkraftsingenjör. Sidan kräver JavaScript för att visa projekt, CV och kontaktformulär. / Neil Ramnarine – 3D printing technology student at Xenter YH, previously an electrical power engineer. This page needs JavaScript to show projects, the CV and the contact form. LinkedIn: <a href="https://www.linkedin.com/in/neilvj">linkedin.com/in/neilvj</a></p>
     </noscript>
     <section class="hero">
       <div class="hero-grid" id="hero-grid" aria-hidden="true"></div>
@@ -81,8 +83,8 @@
     <section class="section" id="about">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow" id="about-eyebrow">About</span>
-          <h2 id="about-title">About me</h2>
+          <span class="eyebrow" id="about-eyebrow">Profil</span>
+          <h2 id="about-title">Om mig</h2>
         </div>
         <div class="about-grid">
           <div class="about-left">
@@ -92,10 +94,6 @@
           <div id="timelines"></div>
         </div>
         <div class="about-banner" id="about-banner"></div>
-        <div class="lang-switch" role="group" aria-label="Language of the About me and intern sections">
-          <button type="button" class="lang-btn" data-lang="sv" lang="sv" aria-label="Svenska" aria-pressed="false">SV</button>
-          <button type="button" class="lang-btn" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
-        </div>
       </div>
     </section>
 
@@ -103,8 +101,8 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Xenter YH</span>
-          <h2>School Projects</h2>
-          <p>Course work and experiments.</p>
+          <h2 data-i18n="school_h">Skolprojekt</h2>
+          <p data-i18n="school_p">Kursarbeten och experiment.</p>
         </div>
         <div id="school-grid"></div>
       </div>
@@ -113,9 +111,9 @@
     <section class="section" id="personal">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">On my own time</span>
-          <h2>Personal Projects</h2>
-          <p>Things I design and print for myself.</p>
+          <span class="eyebrow" data-i18n="personal_eb">På min fritid</span>
+          <h2 data-i18n="personal_h">Egna projekt</h2>
+          <p data-i18n="personal_p">Saker jag konstruerar och printar åt mig själv.</p>
         </div>
         <div id="personal-grid"></div>
       </div>
@@ -127,18 +125,14 @@
         <p class="band-lead" id="band-lead"></p>
         <ul class="band-points" id="band-points"></ul>
         <p class="band-closing" id="band-closing"></p>
-        <div class="lang-switch lang-switch--dark" role="group" aria-label="Language of the About me and intern sections">
-          <button type="button" class="lang-btn" data-lang="sv" lang="sv" aria-label="Svenska" aria-pressed="false">SV</button>
-          <button type="button" class="lang-btn" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
-        </div>
       </div>
     </section>
 
     <section class="section" id="contact">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Contact</span>
-          <h2>Let's talk</h2>
+          <span class="eyebrow" data-i18n="contact_eb">Kontakt</span>
+          <h2 data-i18n="contact_h">Låt oss prata</h2>
         </div>
         <div class="contact-list" id="contact-list"></div>
       </div>
@@ -157,22 +151,13 @@
       setTimeout(hide, 10000);
     })();
   </script>
+  <script src="js/i18n.js"></script>
   <script src="js/config.js"></script>
   <script src="data/site.js"></script>
   <script src="js/projects.js"></script>
+  <script src="js/consent.js"></script>
   <script src="js/main.js"></script>
 
-  <!-- Visitor statistics: GoatCounter (no cookies, no personal data). See the numbers at https://neilvj.goatcounter.com
-       A link like https://neilvj.github.io/?ref=companyname is counted as a visit from "companyname". -->
-  <script>
-    (function () {
-      var ref = "";
-      try { ref = (new URLSearchParams(location.search).get("ref") || "").slice(0, 60); } catch (e) {}
-      window.goatcounter = { path: location.pathname };
-      if (ref) window.goatcounter.referrer = ref;
-    })();
-  </script>
-  <script data-goatcounter="https://neilvj.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
+  <!-- Visitor statistics (GoatCounter) and Google Fonts are loaded by js/consent.js only after the visitor agrees. -->
 </body>
 </html>
