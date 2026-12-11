@@ -18,7 +18,9 @@
     "sv": {
       "title": "Hjälmkrok",
       "text": "Väggkrok för cykelhjälm och ryggsäck, konstruerad för cirka 9 kg. Svalsvansfästet gör att väggskruvarna förblir dolda. Utskriven i PLA med 3–4 walls."
-    }
+    },
+    "license": true,
+    "licenseYear": "2026"
   },
   {
     "title": "Lightweight bottle cage",
@@ -38,7 +40,9 @@
     "sv": {
       "title": "Lätt flaskhållare",
       "text": "Sidladdad flaskhållare för cyklister som vill spara varje gram. Konstruerad för PA12-CF och testutskriven i PLA (4 walls, 15 % infill), där den väger 43,23 g."
-    }
+    },
+    "license": true,
+    "licenseYear": "2026"
   },
   {
     "title": "Phone and tablet stand",
@@ -59,7 +63,9 @@
     "sv": {
       "title": "Mobil- och surfplattestativ",
       "text": "Skrivbordsstativ för mobil eller surfplatta med ett spår som håller S Pen. Klicka för att se utskriften."
-    }
+    },
+    "license": true,
+    "licenseYear": "2026"
   },
   {
     "title": "Sd Case",
@@ -79,7 +85,9 @@
     "en": {
       "title": "Sd Case",
       "text": "A practical 3D-printed storage case designed to keep memory cards and a reader together in one place. The case has 4 dedicated slots for microSD cards and a custom space for a Nedis USB card reader."
-    }
+    },
+    "license": true,
+    "licenseYear": "2026"
   },
   {
     "title": "Desk shelf supports",
