@@ -468,7 +468,7 @@ document.body.appendChild(box);
 const boxBody = box.querySelector(".lightbox-body");
 const boxCap = box.querySelector(".lightbox-caption");
 let lastFocus = null;
-let shots = [], shotAt = 0, shotTitle = "", shotLic = "";   /* images of the open project (card image + gallery) */
+let shots = [], shotAt = 0, shotTitle = "", shotLic = "";   /* everything in the open project: 3D model, video, card image and gallery pictures, in that order */
 
 /* Caption under the picture; designs marked with a licence get the full licence notice under it */
 function setCap(text) {
@@ -482,29 +482,43 @@ function setCap(text) {
 }
 function showShot(i) {
   shotAt = (i + shots.length) % shots.length;
-  boxBody.innerHTML = `<img src="${shots[shotAt]}" alt="${esc(T("lb_img", { title: shotTitle, i: shotAt + 1, n: shots.length }))}">`;
-  setCap(shots.length > 1 ? `${shotTitle} – ${shotAt + 1} / ${shots.length}` : shotTitle);
+  const s = shots[shotAt];
+  if (s.t === "model") {
+    boxBody.innerHTML = `<model-viewer class="lightbox-model" src="${esc(s.src)}" alt="${esc(shotTitle)}" camera-controls auto-rotate shadow-intensity="1" touch-action="none"></model-viewer>`;
+  } else if (s.t === "video") {
+    boxBody.innerHTML = `<video src="${esc(s.src)}" ${s.poster ? `poster="${esc(s.poster)}"` : ""} aria-label="${esc(shotTitle)}" controls autoplay loop playsinline></video>`;
+  } else {
+    boxBody.innerHTML = `<img src="${esc(s.src)}" alt="${esc(T("lb_img", { title: shotTitle, i: shotAt + 1, n: shots.length }))}">`;
+  }
+  setCap(shotTitle + (s.t === "model" ? T("lb_model") : "") + (shots.length > 1 ? ` – ${shotAt + 1} / ${shots.length}` : ""));
 }
 function openViewer(card) {
   const { title, image, video, model, gallery } = card.dataset;
-  shots = !model && !video ? [image, ...(gallery ? gallery.split("|") : [])].filter(Boolean) : [];
+  /* Every kind of media goes into one list, so the arrows reach all of it (a video no longer hides the pictures) */
+  shots = [];
+  if (model) shots.push({ t: "model", src: model });
+  if (video) shots.push({ t: "video", src: video, poster: image });
+  [image, ...(gallery ? gallery.split("|") : [])].filter(Boolean).forEach((src) => shots.push({ t: "img", src }));
   shotTitle = title;
   shotLic = card.dataset.license || "";
   box.classList.toggle("has-license", !!shotLic);
   box.classList.toggle("has-nav", shots.length > 1);
-  if (shots.length) showShot(0);
-  else {
-    boxBody.innerHTML = model
-      ? `<model-viewer class="lightbox-model" src="${model}" alt="${esc(title)}" camera-controls auto-rotate shadow-intensity="1" touch-action="none"></model-viewer>`
-      : `<video src="${video}" ${image ? `poster="${image}"` : ""} controls autoplay loop playsinline></video>`;
-    setCap(model ? title + T("lb_model") : title);
-  }
+  showShot(0);
   track("project: " + title, "Opened project: " + title);
   lastFocus = card;
   box.classList.add("open");
   document.body.style.overflow = "hidden";
   box.querySelector(shots.length > 1 ? ".lightbox-next" : ".lightbox-close").focus();
 }
+/* Swipe left / right on a phone (not on the 3D model, where a swipe turns the model) */
+let swipeX = null;
+boxBody.addEventListener("touchstart", (e) => { swipeX = e.target.closest("model-viewer") ? null : e.touches[0].clientX; }, { passive: true });
+boxBody.addEventListener("touchend", (e) => {
+  if (swipeX === null || shots.length < 2) return;
+  const dx = e.changedTouches[0].clientX - swipeX;
+  swipeX = null;
+  if (Math.abs(dx) > 50) showShot(shotAt + (dx < 0 ? 1 : -1));
+}, { passive: true });
 function closeViewer() {
   box.classList.remove("open");
   boxBody.innerHTML = "";          // also stops the video
