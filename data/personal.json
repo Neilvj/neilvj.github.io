@@ -1,5 +1,26 @@
 [
   {
+    "title": "En klätterväxt som monstera behöver något att klättra på. 🌿",
+    "text": "Idén är inte ny. Det finns massor av liknande torn på MakerWorld och Amazon. Men det bästa med den här branschen är att så många av oss kan lösa våra egna problem, bara vi har rätt verktyg.\n\nJag ville ha ett torn som passar min växt och min kruka:\n\n• Sektioner som skruvas ihop, så att tornet kan växa med plantan\n• Runda hål på 75 % av röret och en hel baksida som håller kvar fukten\n• En kopp högst upp som ska droppa vatten långsamt genom mossan, ner till krukan. En bomullstråd genom hålet i mitten styr hur snabbt det droppar\n• En bred bas som grävs ner i jorden\n• Klämmor i tre storlekar som håller stammen mot mossan\n\nNästa steg är att skriva ut det i PETG och se hur det fungerar på riktigt.",
+    "tags": [
+      "Fusion",
+      "OrcaSlicer",
+      "FDM",
+      "3Dprinting",
+      "CAD",
+      "PETG"
+    ],
+    "image": "en-klattervaxt-som-monstera-behover-nagot-att-klattra-pa.jpg",
+    "gallery": [
+      "en-klattervaxt-som-monstera-behover-nagot-att-klattra-pa-2.jpg"
+    ],
+    "model": "",
+    "video": "mosstower-animate.mp4",
+    "camera": "",
+    "license": true,
+    "licenseYear": "2026"
+  },
+  {
     "title": "Helmet hook",
     "text": "Wall hook for a bike helmet and backpack, designed for about 9 kg. The dovetail design ensures the wall screws remain hidden. Printed in PLA with 3–4 walls.",
     "tags": [
